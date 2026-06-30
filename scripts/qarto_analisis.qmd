@@ -1,0 +1,44 @@
+---
+title: "Analisis_dataset"
+author: "Elizabeth Jiménez"
+format: html
+editor: visual
+---
+
+# 0. Pre-análisis: Información importante de este documento:
+
+-   Date: 28 de junio del 2026
+
+-   Packages: readr, dplyr, ggplot2, tidyr, forcats
+
+-   Working directory: "/home/ejimenez/Documents/SegundoSemestreLCGEJ/inter/bootcamp/Proyecto_final"
+
+-   Description: El siguiente programa permite utilizar figuras o gráficas generadas en R para analizar una base de datos y contestar 3 preguntas sobre esta.
+
+-   Usage:
+
+    1.  Cargar la base de datos fertility.csv desde la carpeta data de este proyecto.
+    2.   Correr cada chunk para observar las características de la base de datos y el análisis para responder las 3 preguntas de investigación.
+    3.  Se pueden encontrar también las interpretaciones a las gráficas y cómo se responden las preguntas iniciales planteadas en base a las figuras.
+
+-   Arguments:
+
+    -   *Input data: Base de datos infertility.csv descargada el 29 de junio del 2026 de la página web Kaggle: <https://www.kaggle.com/datasets/muhamedyoussry/fertility-data-set>*
+
+    -   Output data: figuras guardadas en el directorio figures.
+
+# 1. Cargar librerías necesarias y la base de datos:
+
+```{r}
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(forcats)
+```
+
+```{r}
+fertility <- read.csv("~/Downloads/fertility.csv")
+View(fertility)
+
+```
