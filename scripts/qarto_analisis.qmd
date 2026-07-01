@@ -6,7 +6,7 @@ editor: visual
 toc: true
 knitr:
   opts_chunk:
-    fig.path: "figures/"
+    fig.path: "../figures/"
 ---
 
 # 0. Pre-análisis: Información importante.
