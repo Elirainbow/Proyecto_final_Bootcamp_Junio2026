@@ -4,6 +4,9 @@ author: "Elizabeth Jiménez"
 format: html
 editor: visual
 toc: true
+knitr:
+  opts_chunk:
+    fig.path: "figures/"
 ---
 
 # 0. Pre-análisis: Información importante.
@@ -28,7 +31,7 @@ toc: true
 
     -   Output data: figuras guardadas en el directorio figures.
 
-# 1. Inicio del análisis
+# 1.  Inicio del análisis
 
 ## Cargar las librerías necesarias:
 
@@ -76,6 +79,15 @@ La tabla se compone de 100 filas (una por voluntario) y 10 columnas con las sigu
 | ***Number of hours spent sitting per day*** | int | Horas que el voluntario reporta permanecer sentado en promedio por día |
 | ***Diagnosis*** | chr | Resultado del análisis de la muestra de espera (calificado como normal o alterado según los criterios de la OMS) |
 
+### ¿Cuántos de los voluntarios obtuvieron resultados alterados y cuántos normales?
+
+De los datos, la variable que más interesa (a la que vamos a relacionar las demás) es la de Diagnosis. Por esto, es importante saber a priori cómo se va a distribuir: Contiene 12 sujetos que con resultados alterados y 88 con resultados normales. Eso a priori nos dice que el 12% de los voluntarios tienen resultados alterados.
+
+```{r}
+table(fertility$Diagnosis)
+
+```
+
 ## ¿Qué columnas voy a usar?
 
 Mi análisis se centrará en observar la relación entre los hábitos de los voluntarios y los resultados que obtienen en el conteo de espermatozoides (con excepción de la variable "Season" que es un factor ambiental que parece un poco aleatorio, por lo tanto me interesé en contemplarlo también). Utilizaré todas las columnas, aunque profundizaré en Season, age, Frequency of alcohol consumption, smoking habit, Number of hours sitting per day y Diagnosis.
@@ -119,7 +131,7 @@ Mi análisis se centrará en observar la relación entre los hábitos de los vol
 
 # 3. Respondiendo las preguntas
 
-## 1. Para esta población, ¿cuáles son las 3 características que más prevalecen en individuos que presentan un conteo alterado de espermatozoides?
+## Pregunta 1. Para esta población, ¿cuáles son las 3 características que más prevalecen en individuos que presentan un conteo alterado de espermatozoides?
 
 ### Preparar los datos
 
@@ -187,18 +199,7 @@ En las 7 gráficas generadas para las variables de ***estación del año, consum
 
     Por lo tanto podríamos decir que el verano, el consumo de alcohol varias veces a la semana y episodios de fiebre alta hace menos de 3 meses son los 3 factores que más afectaron el conteo de espermatozoides en esta población de voluntarios.
 
-## 2. ¿Existe alguna relación entre el número de horas sentado y el diagnóstico encontrado?
-
-### Preparar los datos
-
-Necesito las columnas: "Number.of.hours.spent.sitting.per.day" y "Diagnosis"
-
-#### ¿Cuántos de los voluntarios obtuvieron resultados alterados y cuántos normales?
-
-```{r, echo=FALSE}
-table(fertility_clean$Diagnosis)
-
-```
+## Pregunta 2. ¿Existe alguna relación entre el número de horas sentado y el diagnóstico encontrado?
 
 ### Gráficas
 
@@ -211,7 +212,7 @@ ggplot(fertility_clean,
   geom_boxplot(alpha = 0.5, outlier.shape = NA) +
   geom_jitter(width = 0.15, alpha = 0.6, size = 1.5) +
   labs(
-    title = "Horas sentado por día según diagnóstico",
+    title = "Contraste entre horas sentado por día y diagnóstico recibido",
     x = "Diagnóstico",
     y = "Horas sentado por día"
   ) +
@@ -221,11 +222,17 @@ ggplot(fertility_clean,
 
 ### Interpretación/respuesta
 
-## 3. ¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?
+En esta pregunta se buscó explorar alguna relación entre hábitos sedentarios y un resultado alterado de conteo de espermatozoides para esta población.
+
+Lo que interpreto en este gráfico es que, primeramente, la media de horas que pasan sentados los sujetos de ambos grupos es similar (alrededor de 7.5 horas al día). La distribución de los datos y los cuantiles sí son distintos pero no de forma tan discrepante ya que el rango de cada una de estas distribuciones es similar (va desde casi 1 hora hasta 18 horas aprox.). Pienso que la diferencia en las distribuciones puede estar dada no tanto por diferencias inherentes a las condiciones sino a diferencias en el número de muestra, ya que recordemos que hay solo 12 personas en total con resultados alterados vs 88 con resultados normales.
+
+## Pregunta 3. ¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?
 
 ### Preparar los datos
 
 Es necesario generar una tabla donde se concentren las proporciones entre casos con conteo alterado y normal.
+
+Esta tabla se incluirá con la gráfica para clarificar cuántas personas realmente representan los porcentajes presentados.
 
 ```{r}
 tabla_season <- fertility_clean %>%
@@ -249,7 +256,7 @@ ggplot(tabla_season, aes(x = Season, y = proportion, fill = Diagnosis)) +
     size = 3
   ) +
   labs(
-    title = "Proporción de diagnóstico según estación del año",
+    title = "Contraste entre diagnóstico y época del año en que se muestreó",
     x = "Estación", y = "Proporción", fill = "Diagnóstico"
   ) +
   scale_y_continuous(labels = scales::percent) +
@@ -260,17 +267,25 @@ tabla_season %>%
   mutate(proportion = scales::percent(proportion, accuracy = 1)) %>%
   knitr::kable(
     col.names = c("Estación", "Diagnóstico", "# de personas", "Proporción"),
-    caption = "Proporción de diagnóstico por estación del año"
+    caption = "Contraste entre el diagnóstico recibido y la estación del año en que se tomó la muestra"
   )
 ```
 
 ### Interpretación/respuesta
 
-## 4. ¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?
+Respecto a esta gráfica interpreto que sí existe una diferencia en el conteo de espermatozoides de acuerdo a las estaciones. Hipotetizo que podría deberse mayormente a la temperatura que predomina en cada etapa. Los datos de la gráfica me estarían diciendo que las muestras donadas en verano suelen suelen tener mayor proporción de diagnóstico alterado por mucho (25% en comparación con 19%, 11% e incluso 4% de las otras estaciones).
+
+Es importante resaltar un punto aquí, ya que si nos fijamos en la tabla de proporciones que acompaña la gráfica, podemos observar que el número total de personas que donaron su espera en verano es 4, y 1 de esos 4 fue el que resultó con un resultado alterado. Esto significa que este resultado podría no ser preciso o representativo considerando que en el resto de estaciones el promedio de personas que donaron fue de 32. Si nos enfocamos solo en las otras 3 categorías que tienen valores de muestra similares, la que tuvo el valor más alto de proporción de diagnósticos alterados fue el otoño.
+
+Respondiendo la pregunta, se podría decir que sí afecta la época del año en que se tome la muestra a la proporción de resultados alterados emitidos. Siendo más la proporción en otoño.
+
+## Pregunta 4. ¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?
 
 ### Preparar los datos
 
-Necesito filtrar la base de datos para calcular la proporción de personas con conteo alterado por cada una de las variables.
+Es necesario filtrar la base de datos para calcular la proporción de personas con conteo alterado por cada una de las variables.
+
+Esta tabla se incluirá con la gráfica para clarificar cuántas personas realmente representan los porcentajes presentados.
 
 ```{r}
 tabla_smoking <- fertility_clean %>%
@@ -298,10 +313,16 @@ ggplot(tabla_combinada,
          y = proportion, 
          fill = Diagnosis)) +
   geom_col(position = "fill") +
+  geom_text(
+    aes(label = scales::percent(proportion, accuracy = 1)),
+    position = position_fill(vjust = 0.5),
+    color = "white",
+    size = 3
+  ) +
   facet_wrap(~ habit, 
              scales = "free_x") +
   labs(
-    title = "Proporción de diagnóstico alterado según hábito de tabaco y alcohol",
+    title = "Diagnóstico vs hábitos de tabaco y alcohol",
     x = NULL,
     y = "Proporción",
     fill = "Diagnóstico"
@@ -315,26 +336,20 @@ tabla_combinada %>%
   mutate(proportion = scales::percent(proportion, accuracy = 1)) %>%
   knitr::kable(
     col.names = c("Hábito", "Categoría", "Diagnóstico", "# de voluntarios", "Proporción"),
-    caption = "Proporción de diagnóstico por hábito"
+    caption = "Proporción de diagnóstico alterado por hábitos de consumo de tabaco y alcohol"
   )
 
-```
-
-```{r}
-tabla_combinada %>%
-  select(habit, category, Diagnosis, n, proportion) %>%
-  mutate(proportion = scales::percent(proportion, accuracy = 1)) %>%
-  knitr::kable(
-    col.names = c("Hábito", "Categoría", "Diagnóstico", "# de voluntarios", "Proporción"),
-    caption = "Proporción de diagnóstico por hábito"
-  )
 ```
 
 ### Interpretación/respuesta
 
-## 5. ¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?
+El objetivo de esta pregunta era explorar si afectaba más el consumir alcohol o consumir tabaco sobre la proporción de diagnósticos alterados que se emitían.
 
-### Preparar los datos
+En las gráficas interpreto que el impacto en la proporción de diagnósticos alterados del hábito de consumir tabaco es que la aumenta un ***2% (de 11% a 13%)*** si se consume ocasionalmente y hasta un ***3% (de 11% a 14%)*** si se hace diariamente. A su vez, respecto al hábito de consumir alcohol (ignorando las categorías de "every day" y "several times a day" ya que solo tienen 1 dato), puedo observar una tendencia similar a que se aumenta la proporción de resultados alterados al aumentarse la frecuencia de consumo. Encuentro que existe un aumento de ***11%*** ***(5% a 16%)*** de no consumirlo nunca o algunas veces a un consumo de una vez a la semana; igualmente, existe un aumento del ***16%*** ***( de 5% a 21%)*** de no consumirlo nunca o algunas veces a un consumo de varias veces a la semana.
+
+Tomando en cuenta estos porcentajes, podría decir que el consumo de alcohol tiene más impacto en la proporción de resultados alterados emitidos que el consumo de tabaco.
+
+## Pregunta 5. ¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?
 
 ### Gráficas
 
@@ -343,7 +358,7 @@ ggplot(fertility_clean, aes(x = `Smoking.habit`, y = `Number.of.hours.spent.sitt
   geom_boxplot(alpha = 0.5, outlier.shape = NA) +
   geom_jitter(width = 0.15, alpha = 0.6, size = 1.5) +
   labs(
-    title = "Horas sentado según hábito de tabaquismo",
+    title = "Horas sentado en el día vs hábito de tabaquismo",
     x = "Hábito de fumar",
     y = "Horas sentado por día"
   ) +
@@ -354,7 +369,7 @@ ggplot(fertility_clean, aes(x = `Frequency.of.alcohol.consumption`, y = `Number.
   geom_boxplot(alpha = 0.5, outlier.shape = NA) +
   geom_jitter(width = 0.15, alpha = 0.6, size = 1.5) +
   labs(
-    title = "Horas sentado según consumo de alcohol",
+    title = "Horas sentado en el día vs consumo de alcohol",
     x = "Frecuencia de consumo de alcohol",
     y = "Horas sentado por día"
   ) +
@@ -364,3 +379,11 @@ ggplot(fertility_clean, aes(x = `Frequency.of.alcohol.consumption`, y = `Number.
 ```
 
 ### Interpretación/respuesta
+
+Esta pregunta se hizo con la intención de explorar una posible hipótesis sobre por qué el consumo de alcohol/tabaco tendrían un efecto en los diagnósticos recibidos gracias a su posible relación con ciertos hábitos de vida.
+
+Por un lado en el primer gráfico (tabaquismo vs horas sentado) puedo ver que aunque 2 los cuantiles centrales se encuentran en el mismo rango, las medias de cada grupo no lo hacen, aunque tampoco difieren demasiado. La mayoría de los datos se mantiene en el rango de entre 3-13 horas de permanecer sentado al día.
+
+Por otro lado, en el segundo gráfico (consumo de alcohol vs horas sentado) noto a primera vista mayor diferencia entre las condiciones (muy probablemente dada por el número de datos, ya que en las condiciones de "every day" y "several times a day" solo hay 1 dato). A pesar de todo, estos dos datos no se salen demasiado del rango donde se encuentran los demás datos. Y de hecho, con la excepción de estos datos únicos que terminan siendo las medias de su categoría, las medias de las otras 3 categorías coinciden bastante, al igual que su distribución.
+
+Respondiendo la pregunta, no encuentro indicios concretos de una relación directa entre los hábitos de consumir alcohol y tabaco, y el hábito sedentario de pasar muchas horas sentado (gráficamente, sin haber hecho aún análsisis estadísticos, y considerando que hay muy poco datos en ciertas categorías)
