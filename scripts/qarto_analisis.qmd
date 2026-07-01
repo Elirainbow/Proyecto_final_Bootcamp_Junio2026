@@ -3,9 +3,10 @@ title: "Analisis_dataset"
 author: "Elizabeth Jiménez"
 format: html
 editor: visual
+toc: true
 ---
 
-# 0. Pre-análisis: Información importante de este documento:
+# 0. Pre-análisis: Información importante.
 
 -   Date: 28 de junio del 2026
 
@@ -18,7 +19,7 @@ editor: visual
 -   Usage:
 
     1.  Cargar la base de datos fertility.csv desde la carpeta data de este proyecto.
-    2.   Correr cada chunk para observar las características de la base de datos y el análisis para responder las 3 preguntas de investigación.
+    2.  Correr cada chunk para observar las características de la base de datos y el análisis para responder las 3 preguntas de investigación.
     3.  Se pueden encontrar también las interpretaciones a las gráficas y cómo se responden las preguntas iniciales planteadas en base a las figuras.
 
 -   Arguments:
@@ -27,7 +28,9 @@ editor: visual
 
     -   Output data: figuras guardadas en el directorio figures.
 
-# 1. Cargar librerías necesarias y la base de datos:
+# 1. Inicio del análisis
+
+## Cargar las librerías necesarias:
 
 ```{r}
 library(readr)
@@ -35,10 +38,329 @@ library(dplyr)
 library(ggplot2)
 library(tidyr)
 library(forcats)
+library(GGally)
+library(purrr)
 ```
+
+## Cargar la base de datos:
 
 ```{r}
 fertility <- read.csv("~/Downloads/fertility.csv")
 View(fertility)
+```
+
+# 2. Analizar los datos y elaborar 5 preguntas que se puedan responder con las variables contenidas
+
+## ¿Qué columnas tiene y qué significa cada columna?
+
+Esta base de datos recoge información de 100 voluntarios que donaron una muestra de semen para que se analice su fertilidad (normal/alterada) de acuerdo a los criterios de 2010 de la OMS sobre el conteo de espermatozoides. Los resultados se contrastan con información adicional sobre su contexto: factores ambientales, estado de salud y habitos cotidianos.
+
+```{r}
+glimpse(fertility)
+unique(fertility$Frequency.of.alcohol.consumption)
+unique(fertility$Smoking.habit)
+```
+
+La tabla se compone de 100 filas (una por voluntario) y 10 columnas con las siguientes descripciones:
+
+| Columna | Tipo de dato | Descripción |
+|-----------------|-----------------|--------------------------------------|
+| ***Season*** | chr | Estación del año en la que fue realizado el análisis. 4 posibles respuestas: spring, summer, fall, winter. |
+| ***Age*** | int | Edad del voluntario al donar la muestra. |
+| ***Childish diseases*** | chr | Si el voluntario tuvo alguna enfermedad infantil (es decir; varicela, sarampión, paperas o polio). 2 posibles respuestas: yes/no. |
+| ***Accident or serious trauma*** | chr | Si el voluntario ha sufrido un accidente/trauma serios. 2 posibles respuestas: yes/no. |
+| ***Surgical intervention*** | chr | Si el voluntario ha pasado por una intervención quirúrgica. 2 posibles respuestas: yes/no. |
+| ***High fevers in the last year*** | chr | Si el voluntario ha presentado episodios de fiebre alta. Dos posibles respuestas: hace más de tres meses/hace menos de 3 meses. |
+| ***Frequency of alcohol consumption*** | chr | Frecuencia en que el voluntario suele consumir alcohol. 5 posibles respuestas: "once a week","hardly ever or never", "several times a week", "several times a day", "every day". |
+| ***Smoking habit*** | chr | Frecuencia en que el voluntario suele fumar. 3 posibles respuestas: "occasional", "daily", "never". |
+| ***Number of hours spent sitting per day*** | int | Horas que el voluntario reporta permanecer sentado en promedio por día |
+| ***Diagnosis*** | chr | Resultado del análisis de la muestra de espera (calificado como normal o alterado según los criterios de la OMS) |
+
+## ¿Qué columnas voy a usar?
+
+Mi análisis se centrará en observar la relación entre los hábitos de los voluntarios y los resultados que obtienen en el conteo de espermatozoides (con excepción de la variable "Season" que es un factor ambiental que parece un poco aleatorio, por lo tanto me interesé en contemplarlo también). Utilizaré todas las columnas, aunque profundizaré en Season, age, Frequency of alcohol consumption, smoking habit, Number of hours sitting per day y Diagnosis.
+
+## ¿Cuáles son las preguntas de análisis a responder?
+
+1.  Para esta población, ¿cuáles son las 3 características con más prevalecen en individuos que presentan un conteo alterado de espermatozoides?
+2.  ¿Existe alguna relación entre el número de horas sentado y el diagnóstico encontrado?
+3.  ¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?
+4.  ¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?
+5.  ¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?
+
+## Limpieza de datos pre-análisis
+
+-   ¿Existe algún NA?
+
+    ```{r}
+    colSums(is.na (fertility)) # ¿Existe algún NA?
+    ```
+
+    -   No tenemos espacios sin información que puedan afectar nuestro análisis (NA).
+
+-   ¿Los datos son de una clase apropiada para trabajar con ellos?
+
+    ```{r}
+    str(fertility)
+    ```
+
+    -   Sí lo son.
+
+-   ¿Existe algún dato incorrecto o que pueda afectar nuestro análisis?
+
+    -   Sí, noté una anomalía en la columna de "Número de horas sentado por día", ya que uno de sus valores es 342, lo que es incoherente porque solo hay 24hrs en un día. Asumiendo que se trata de un error, se ignorará ese valor.
+
+    Generar una base de datos limpia del dato anómalo:
+
+    ```{r}
+    fertility_clean <- fertility %>%
+      filter(Number.of.hours.spent.sitting.per.day < 24) 
+    ```
+
+# 3. Respondiendo las preguntas
+
+## 1. Para esta población, ¿cuáles son las 3 características que más prevalecen en individuos que presentan un conteo alterado de espermatozoides?
+
+### Preparar los datos
+
+```{r}
+# Definir qué columnas se van a analizar.
+vars_categoricas <- c(
+  "Season",
+  "Childish.diseases",
+  "Accident.or.serious.trauma",
+  "Surgical.intervention",
+  "High.fevers.in.the.last.year",
+  "Frequency.of.alcohol.consumption",
+  "Smoking.habit"
+)
+
+# Crear la función crear_tabla_proporcion para automatizar la generación de tablas para cada una de nuestras variables o columnas donde se indique la proporción de diagnóstico anterado/normal por cada una de las categorías de cada variable. 
+crear_tabla_proporcion <- function(datos, nombre_var) {
+  datos %>%
+    group_by(category = .data[[nombre_var]], Diagnosis) %>%
+    summarise(n = n(), .groups = "drop") %>%
+    group_by(category) %>%
+    mutate(proportion = n / sum(n),
+           variable = nombre_var) %>%
+    ungroup()
+}
+# Generar todas las tablas utilizando la función creada previamente.
+tabla_todas <- map_dfr(vars_categoricas, ~ crear_tabla_proporcion(fertility_clean, .x))
 
 ```
+
+### Gráficas
+
+```{r}
+# Generar una variable llamada lista_graficas para guardar las gráficas generadas en base a las tablas de proporciones creadas anteriormente. 
+lista_graficas <- tabla_todas %>%
+  group_split(variable) %>%
+  map(function(tabla) {
+    nombre_var <- unique(tabla$variable)
+    ggplot(tabla, aes(x = category, y = proportion, fill = Diagnosis)) +
+      geom_col(position = "fill") +
+      geom_text(
+        aes(label = scales::percent(proportion, accuracy = 1)),
+        position = position_fill(vjust = 0.5),
+        color = "white", size = 3
+      ) +
+      labs(title = nombre_var, x = NULL, y = "Proporción", fill = "Diagnóstico") +
+      scale_y_continuous(labels = scales::percent) +
+      theme_minimal() +
+      theme(axis.text.x = element_text(angle = 30, hjust = 1))
+  })
+
+# Imprimir las gráfias
+lista_graficas
+```
+
+### Interpretación/respuesta
+
+En las 7 gráficas generadas para las variables de ***estación del año, consumo de alcohol, consumo de tabaco, episodios de fiebre, enfermedades de niñez, accidentes/traumas e intervenciones quirúrgicas*** observo que las 3 gráficas en las que se encuentran las mayores proporciones de un diagnóstico alterado respecto a uno normal en el conteo de espermatozoides son:
+
+-   En la correspondiente a la temporada del año (Season), donde se observó una proporción del 25% de voluntarios con resultados alterados específicamente en la categoría de "Summer", es decir, los voluntarios que dieron su muestra en verano.
+
+-   Para la gráfia correspondiente a "fiebre alta en el último año", donde se observó un 22% de resultados con alteración en el conteo de espermatozoides para la categoría de "hace menos de 3 meses".
+
+-   En la correspondiente a la frecuencia de consumo de alcohol, donde se observó un 21% de alteración en la categoría de "consumo de alcohol varias veces a la semana".
+
+    Por lo tanto podríamos decir que el verano, el consumo de alcohol varias veces a la semana y episodios de fiebre alta hace menos de 3 meses son los 3 factores que más afectaron el conteo de espermatozoides en esta población de voluntarios.
+
+## 2. ¿Existe alguna relación entre el número de horas sentado y el diagnóstico encontrado?
+
+### Preparar los datos
+
+Necesito las columnas: "Number.of.hours.spent.sitting.per.day" y "Diagnosis"
+
+#### ¿Cuántos de los voluntarios obtuvieron resultados alterados y cuántos normales?
+
+```{r, echo=FALSE}
+table(fertility_clean$Diagnosis)
+
+```
+
+### Gráficas
+
+```{r}
+ggplot(fertility_clean, 
+       aes(
+         x = Diagnosis, 
+         y = `Number.of.hours.spent.sitting.per.day`, 
+         fill = Diagnosis)) +
+  geom_boxplot(alpha = 0.5, outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.6, size = 1.5) +
+  labs(
+    title = "Horas sentado por día según diagnóstico",
+    x = "Diagnóstico",
+    y = "Horas sentado por día"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+### Interpretación/respuesta
+
+## 3. ¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?
+
+### Preparar los datos
+
+Es necesario generar una tabla donde se concentren las proporciones entre casos con conteo alterado y normal.
+
+```{r}
+tabla_season <- fertility_clean %>%
+  group_by(Season, Diagnosis) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  group_by(Season) %>%
+  mutate(proportion = n / sum(n))
+```
+
+### Gráficas
+
+```{r}
+tabla_season <- tabla_season %>%
+  mutate(Season = factor(Season, levels = c("spring", "summer", "fall", "winter")))
+ggplot(tabla_season, aes(x = Season, y = proportion, fill = Diagnosis)) +
+  geom_col(position = "fill") +
+  geom_text(
+    aes(label = scales::percent(proportion, accuracy = 1)),
+    position = position_fill(vjust = 0.5),
+    color = "white",
+    size = 3
+  ) +
+  labs(
+    title = "Proporción de diagnóstico según estación del año",
+    x = "Estación", y = "Proporción", fill = "Diagnóstico"
+  ) +
+  scale_y_continuous(labels = scales::percent) +
+  theme_minimal()
+
+tabla_season %>%
+  select(Season, Diagnosis, n, proportion) %>%
+  mutate(proportion = scales::percent(proportion, accuracy = 1)) %>%
+  knitr::kable(
+    col.names = c("Estación", "Diagnóstico", "# de personas", "Proporción"),
+    caption = "Proporción de diagnóstico por estación del año"
+  )
+```
+
+### Interpretación/respuesta
+
+## 4. ¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?
+
+### Preparar los datos
+
+Necesito filtrar la base de datos para calcular la proporción de personas con conteo alterado por cada una de las variables.
+
+```{r}
+tabla_smoking <- fertility_clean %>%
+  group_by(category = `Smoking.habit`, Diagnosis) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  group_by(category) %>%
+  mutate(proportion = n / sum(n),
+         habit = "Tabaco")
+
+tabla_alcohol <- fertility_clean %>%
+  group_by(category = `Frequency.of.alcohol.consumption`, Diagnosis) %>%
+  summarise(n = n(), .groups = "drop") %>%
+  group_by(category) %>%
+  mutate(proportion = n / sum(n),
+         habit = "Alcohol")
+tabla_combinada <- bind_rows(tabla_alcohol, tabla_smoking)
+```
+
+### Gráficas
+
+```{r}
+ggplot(tabla_combinada, 
+       aes(
+         x = category, 
+         y = proportion, 
+         fill = Diagnosis)) +
+  geom_col(position = "fill") +
+  facet_wrap(~ habit, 
+             scales = "free_x") +
+  labs(
+    title = "Proporción de diagnóstico alterado según hábito de tabaco y alcohol",
+    x = NULL,
+    y = "Proporción",
+    fill = "Diagnóstico"
+  ) +
+  scale_y_continuous(labels = scales::percent) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+
+tabla_combinada %>%
+  select(habit, category, Diagnosis, n, proportion) %>%
+  mutate(proportion = scales::percent(proportion, accuracy = 1)) %>%
+  knitr::kable(
+    col.names = c("Hábito", "Categoría", "Diagnóstico", "# de voluntarios", "Proporción"),
+    caption = "Proporción de diagnóstico por hábito"
+  )
+
+```
+
+```{r}
+tabla_combinada %>%
+  select(habit, category, Diagnosis, n, proportion) %>%
+  mutate(proportion = scales::percent(proportion, accuracy = 1)) %>%
+  knitr::kable(
+    col.names = c("Hábito", "Categoría", "Diagnóstico", "# de voluntarios", "Proporción"),
+    caption = "Proporción de diagnóstico por hábito"
+  )
+```
+
+### Interpretación/respuesta
+
+## 5. ¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?
+
+### Preparar los datos
+
+### Gráficas
+
+```{r}
+ggplot(fertility_clean, aes(x = `Smoking.habit`, y = `Number.of.hours.spent.sitting.per.day`, fill = `Smoking.habit`)) +
+  geom_boxplot(alpha = 0.5, outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.6, size = 1.5) +
+  labs(
+    title = "Horas sentado según hábito de tabaquismo",
+    x = "Hábito de fumar",
+    y = "Horas sentado por día"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+ggplot(fertility_clean, aes(x = `Frequency.of.alcohol.consumption`, y = `Number.of.hours.spent.sitting.per.day`, fill = `Frequency.of.alcohol.consumption`)) +
+  geom_boxplot(alpha = 0.5, outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.6, size = 1.5) +
+  labs(
+    title = "Horas sentado según consumo de alcohol",
+    x = "Frecuencia de consumo de alcohol",
+    y = "Horas sentado por día"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none",
+        axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+### Interpretación/respuesta

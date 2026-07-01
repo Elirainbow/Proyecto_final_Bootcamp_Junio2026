@@ -74,10 +74,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#pre-análisis-información-importante." id="toc-pre-análisis-información-importante." class="nav-link active" data-scroll-target="#pre-análisis-información-importante.">0. Pre-análisis: Información importante.</a></li>
+  <li><a href="#cargar-las-librerías-necesarias-y-la-base-de-datos" id="toc-cargar-las-librerías-necesarias-y-la-base-de-datos" class="nav-link" data-scroll-target="#cargar-las-librerías-necesarias-y-la-base-de-datos">1. Cargar las librerías necesarias y la base de datos:</a></li>
+  <li><a href="#analizar-los-datos-y-elaborar-5-preguntas-que-se-puedan-responder-con-las-variables-contenidas" id="toc-analizar-los-datos-y-elaborar-5-preguntas-que-se-puedan-responder-con-las-variables-contenidas" class="nav-link" data-scroll-target="#analizar-los-datos-y-elaborar-5-preguntas-que-se-puedan-responder-con-las-variables-contenidas">2. Analizar los datos y elaborar 5 preguntas que se puedan responder con las variables contenidas</a>
+  <ul class="collapse">
+  <li><a href="#qué-columnas-tiene-y-qué-significa-cada-columna" id="toc-qué-columnas-tiene-y-qué-significa-cada-columna" class="nav-link" data-scroll-target="#qué-columnas-tiene-y-qué-significa-cada-columna">¿Qué columnas tiene y qué significa cada columna?</a></li>
+  <li><a href="#qué-columnas-voy-a-usar" id="toc-qué-columnas-voy-a-usar" class="nav-link" data-scroll-target="#qué-columnas-voy-a-usar">¿Qué columnas voy a usar?</a></li>
+  <li><a href="#cuáles-son-las-preguntas-de-análisis-a-responder" id="toc-cuáles-son-las-preguntas-de-análisis-a-responder" class="nav-link" data-scroll-target="#cuáles-son-las-preguntas-de-análisis-a-responder">¿Cuáles son las preguntas de análisis a responder?</a>
+  <ul class="collapse">
+  <li><a href="#primero-echemos-un-vistazo-a-los-datos" id="toc-primero-echemos-un-vistazo-a-los-datos" class="nav-link" data-scroll-target="#primero-echemos-un-vistazo-a-los-datos">Primero echemos un vistazo a los datos:</a></li>
+  </ul></li>
+  <li><a href="#limpieza-de-datos-pre-análisis" id="toc-limpieza-de-datos-pre-análisis" class="nav-link" data-scroll-target="#limpieza-de-datos-pre-análisis">Limpieza de datos pre-análisis</a></li>
+  </ul></li>
+  <li><a href="#respondiendo-las-preguntas" id="toc-respondiendo-las-preguntas" class="nav-link" data-scroll-target="#respondiendo-las-preguntas">3. Respondiendo las preguntas</a>
+  <ul class="collapse">
+  <li><a href="#para-esta-población-cuáles-son-las-3-características-con-más-prevalecen-en-individuos-que-presentan-un-conteo-alterado-de-espermatozoides" id="toc-para-esta-población-cuáles-son-las-3-características-con-más-prevalecen-en-individuos-que-presentan-un-conteo-alterado-de-espermatozoides" class="nav-link" data-scroll-target="#para-esta-población-cuáles-son-las-3-características-con-más-prevalecen-en-individuos-que-presentan-un-conteo-alterado-de-espermatozoides">1. ¿Para esta población, cuáles son las 3 características con más prevalecen en individuos que presentan un conteo alterado de espermatozoides?</a>
+  <ul class="collapse">
+  <li><a href="#preparar-los-datos" id="toc-preparar-los-datos" class="nav-link" data-scroll-target="#preparar-los-datos">Preparar los datos</a></li>
+  <li><a href="#gráficas" id="toc-gráficas" class="nav-link" data-scroll-target="#gráficas">Gráficas</a></li>
+  <li><a href="#interpretaciónrespuesta" id="toc-interpretaciónrespuesta" class="nav-link" data-scroll-target="#interpretaciónrespuesta">Interpretación/respuesta</a></li>
+  </ul></li>
+  <li><a href="#existe-alguna-relación-entre-el-número-de-horas-sentado-y-el-diagnóstico-encontrado" id="toc-existe-alguna-relación-entre-el-número-de-horas-sentado-y-el-diagnóstico-encontrado" class="nav-link" data-scroll-target="#existe-alguna-relación-entre-el-número-de-horas-sentado-y-el-diagnóstico-encontrado">2. ¿Existe alguna relación entre el número de horas sentado y el diagnóstico encontrado?</a>
+  <ul class="collapse">
+  <li><a href="#preparar-los-datos-1" id="toc-preparar-los-datos-1" class="nav-link" data-scroll-target="#preparar-los-datos-1">Preparar los datos</a></li>
+  <li><a href="#gráficas-1" id="toc-gráficas-1" class="nav-link" data-scroll-target="#gráficas-1">Gráficas</a></li>
+  <li><a href="#interpretaciónrespuesta-1" id="toc-interpretaciónrespuesta-1" class="nav-link" data-scroll-target="#interpretaciónrespuesta-1">Interpretación/respuesta</a></li>
+  </ul></li>
+  <li><a href="#afecta-la-época-del-año-en-que-se-tomó-la-muestra-al-conteo-de-espermatozoides" id="toc-afecta-la-época-del-año-en-que-se-tomó-la-muestra-al-conteo-de-espermatozoides" class="nav-link" data-scroll-target="#afecta-la-época-del-año-en-que-se-tomó-la-muestra-al-conteo-de-espermatozoides">3. ¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?</a>
+  <ul class="collapse">
+  <li><a href="#preparar-los-datos-2" id="toc-preparar-los-datos-2" class="nav-link" data-scroll-target="#preparar-los-datos-2">Preparar los datos</a></li>
+  <li><a href="#gráficas-2" id="toc-gráficas-2" class="nav-link" data-scroll-target="#gráficas-2">Gráficas</a></li>
+  <li><a href="#interpretaciónrespuesta-2" id="toc-interpretaciónrespuesta-2" class="nav-link" data-scroll-target="#interpretaciónrespuesta-2">Interpretación/respuesta</a></li>
+  </ul></li>
+  <li><a href="#afecta-más-el-consumo-de-cigarro-o-de-alcohol-al-conteo-de-espermatozoides" id="toc-afecta-más-el-consumo-de-cigarro-o-de-alcohol-al-conteo-de-espermatozoides" class="nav-link" data-scroll-target="#afecta-más-el-consumo-de-cigarro-o-de-alcohol-al-conteo-de-espermatozoides">4. ¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?</a>
+  <ul class="collapse">
+  <li><a href="#preparar-los-datos-3" id="toc-preparar-los-datos-3" class="nav-link" data-scroll-target="#preparar-los-datos-3">Preparar los datos</a></li>
+  <li><a href="#gráficas-3" id="toc-gráficas-3" class="nav-link" data-scroll-target="#gráficas-3">Gráficas</a></li>
+  <li><a href="#interpretaciónrespuesta-3" id="toc-interpretaciónrespuesta-3" class="nav-link" data-scroll-target="#interpretaciónrespuesta-3">Interpretación/respuesta</a></li>
+  </ul></li>
+  <li><a href="#cómo-se-relacionan-los-hábitos-de-consumo-de-alcohol-y-de-fumar-con-las-horas-que-se-pasan-sentado" id="toc-cómo-se-relacionan-los-hábitos-de-consumo-de-alcohol-y-de-fumar-con-las-horas-que-se-pasan-sentado" class="nav-link" data-scroll-target="#cómo-se-relacionan-los-hábitos-de-consumo-de-alcohol-y-de-fumar-con-las-horas-que-se-pasan-sentado">5. ¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?</a>
+  <ul class="collapse">
+  <li><a href="#preparar-los-datos-4" id="toc-preparar-los-datos-4" class="nav-link" data-scroll-target="#preparar-los-datos-4">Preparar los datos</a></li>
+  <li><a href="#gráficas-4" id="toc-gráficas-4" class="nav-link" data-scroll-target="#gráficas-4">Gráficas</a></li>
+  <li><a href="#interpretaciónrespuesta-4" id="toc-interpretaciónrespuesta-4" class="nav-link" data-scroll-target="#interpretaciónrespuesta-4">Interpretación/respuesta</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -105,8 +157,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="información-importante-de-este-documento" class="level1">
-<h1>Información importante de este documento:</h1>
+<section id="pre-análisis-información-importante." class="level1">
+<h1>0. Pre-análisis: Información importante.</h1>
 <ul>
 <li><p>Date: 28 de junio del 2026</p></li>
 <li><p>Packages: readr, dplyr, ggplot2, tidyr, forcats</p></li>
@@ -125,8 +177,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 </ul>
 </section>
-<section id="cargar-librerías-necesarias-y-la-base-de-datos" class="level1">
-<h1>1. Cargar librerías necesarias y la base de datos:</h1>
+<section id="cargar-las-librerías-necesarias-y-la-base-de-datos" class="level1">
+<h1>1. Cargar las librerías necesarias y la base de datos:</h1>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -146,67 +198,21 @@ Attaching package: 'dplyr'</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GGally)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fertility <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"~/Downloads/fertility290626.csv"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(fertility)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   100 obs. of  10 variables:
- $ Season                               : chr  "spring" "spring" "spring" "spring" ...
- $ Age                                  : int  30 35 27 32 30 30 30 36 30 29 ...
- $ Childish.diseases                    : chr  "no" "yes" "yes" "no" ...
- $ Accident.or.serious.trauma           : chr  "yes" "no" "no" "yes" ...
- $ Surgical.intervention                : chr  "yes" "yes" "no" "yes" ...
- $ High.fevers.in.the.last.year         : chr  "more than 3 months ago" "more than 3 months ago" "more than 3 months ago" "more than 3 months ago" ...
- $ Frequency.of.alcohol.consumption     : chr  "once a week" "once a week" "hardly ever or never" "hardly ever or never" ...
- $ Smoking.habit                        : chr  "occasional" "daily" "never" "never" ...
- $ Number.of.hours.spent.sitting.per.day: int  16 6 9 7 9 9 8 7 5 5 ...
- $ Diagnosis                            : chr  "Normal" "Altered" "Normal" "Normal" ...</code></pre>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fertility <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"~/Downloads/fertility.csv"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Season Age Childish.diseases Accident.or.serious.trauma Surgical.intervention
-1 spring  30                no                        yes                   yes
-2 spring  35               yes                         no                   yes
-3 spring  27               yes                         no                    no
-4 spring  32                no                        yes                   yes
-5 spring  30               yes                        yes                    no
-6 spring  30               yes                         no                   yes
-  High.fevers.in.the.last.year Frequency.of.alcohol.consumption Smoking.habit
-1       more than 3 months ago                      once a week    occasional
-2       more than 3 months ago                      once a week         daily
-3       more than 3 months ago             hardly ever or never         never
-4       more than 3 months ago             hardly ever or never         never
-5       more than 3 months ago                      once a week         never
-6       more than 3 months ago                      once a week    occasional
-  Number.of.hours.spent.sitting.per.day Diagnosis
-1                                    16    Normal
-2                                     6   Altered
-3                                     9    Normal
-4                                     7    Normal
-5                                     9   Altered
-6                                     9    Normal</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] "Season"                               
- [2] "Age"                                  
- [3] "Childish.diseases"                    
- [4] "Accident.or.serious.trauma"           
- [5] "Surgical.intervention"                
- [6] "High.fevers.in.the.last.year"         
- [7] "Frequency.of.alcohol.consumption"     
- [8] "Smoking.habit"                        
- [9] "Number.of.hours.spent.sitting.per.day"
-[10] "Diagnosis"                            </code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 100</code></pre>
-</div>
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="analizar-los-datos-y-elaborar-5-preguntas-que-se-puedan-responder-con-las-variables-contenidas" class="level1">
+<h1>2. Analizar los datos y elaborar 5 preguntas que se puedan responder con las variables contenidas</h1>
+<section id="qué-columnas-tiene-y-qué-significa-cada-columna" class="level2">
+<h2 class="anchored" data-anchor-id="qué-columnas-tiene-y-qué-significa-cada-columna">¿Qué columnas tiene y qué significa cada columna?</h2>
+<p>Esta base de datos recoge información de 100 voluntarios que donaron una muestra de semen para que se analice su fertilidad (normal/alterada) de acuerdo a los criterios de 2010 de la OMS sobre el conteo de espermatozoides. Los resultados se contrastan con información adicional sobre su contexto: factores ambientales, estado de salud y habitos cotidianos.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(fertility)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 100
 Columns: 10
@@ -221,7 +227,138 @@ $ Smoking.habit                         &lt;chr&gt; "occasional", "daily", "neve
 $ Number.of.hours.spent.sitting.per.day &lt;int&gt; 16, 6, 9, 7, 9, 9, 8, 7, 5, 5, 6…
 $ Diagnosis                             &lt;chr&gt; "Normal", "Altered", "Normal", "…</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span> (fertility)) <span class="co"># ¿Existe algún NA?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fertility<span class="sc">$</span>Frequency.of.alcohol.consumption)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "once a week"          "hardly ever or never" "several times a week"
+[4] "several times a day"  "every day"           </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fertility<span class="sc">$</span>Smoking.habit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "occasional" "daily"      "never"     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(fertility<span class="sc">$</span>Number.of.hours.spent.sitting.per.day)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  16   6   9   7   8   5   2  11   3 342  14  18  10   1</code></pre>
+</div>
+</div>
+<p>La tabla se compone de 100 filas (una por voluntario) y 10 columnas con las siguientes descripciones:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Columna</th>
+<th>Tipo de dato</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><em>Season</em></strong></td>
+<td>chr</td>
+<td>Estación del año en la que fue realizado el análisis. 4 posibles respuestas: spring, summer, fall, winter</td>
+</tr>
+<tr class="even">
+<td><strong><em>Age</em></strong></td>
+<td>int</td>
+<td>Edad del voluntario al donar la muestra</td>
+</tr>
+<tr class="odd">
+<td><strong><em>Childish diseases</em></strong></td>
+<td>chr</td>
+<td>Si el voluntario tuvo alguna enfermedad infantil (es decir; varicela, sarampión, paperas o polio). 2 posibles respuestas: yes/no</td>
+</tr>
+<tr class="even">
+<td><strong><em>Accident or serious trauma</em></strong></td>
+<td>chr</td>
+<td>Si el voluntario ha sufrido un accidente/trauma serios. 2 posibles respuestas: yes/no</td>
+</tr>
+<tr class="odd">
+<td><strong><em>Surgical intervention</em></strong></td>
+<td>chr</td>
+<td>Si el voluntario ha pasado por una intervención quirúrgica. 2 posibles respuestas: yes/no</td>
+</tr>
+<tr class="even">
+<td><strong><em>High fevers in the last year</em></strong></td>
+<td>chr</td>
+<td>Si el voluntario ha presentado episodios de fiebre alta. Dos posibles respuestas: hace más de tres meses/hace menos de 3 meses</td>
+</tr>
+<tr class="odd">
+<td><strong><em>Frequency of alcohol consumption</em></strong></td>
+<td>chr</td>
+<td>Frecuencia en que el voluntario suele consumir alcohol. 5 posibles respuestas: “once a week”,“hardly ever or never”, “several times a week”, “several times a day”, “every day”.</td>
+</tr>
+<tr class="even">
+<td><strong><em>Smoking habit</em></strong></td>
+<td>chr</td>
+<td>Frecuencia en que el voluntario suele fumar. 3 posibles respuestas: “occasional”, “daily”, “never”.</td>
+</tr>
+<tr class="odd">
+<td><strong><em>Number of hours spent sitting per day</em></strong></td>
+<td>int</td>
+<td>Horas que el voluntario reporta permanecer sentado en promedio por día</td>
+</tr>
+<tr class="even">
+<td><strong><em>Diagnosis</em></strong></td>
+<td>chr</td>
+<td>Resultado del análisis de la muestra de espera (calificado como normal o alterado según los criterios de la OMS)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="qué-columnas-voy-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="qué-columnas-voy-a-usar">¿Qué columnas voy a usar?</h2>
+<p>Utilizaré todas las columnas</p>
+</section>
+<section id="cuáles-son-las-preguntas-de-análisis-a-responder" class="level2">
+<h2 class="anchored" data-anchor-id="cuáles-son-las-preguntas-de-análisis-a-responder">¿Cuáles son las preguntas de análisis a responder?</h2>
+<section id="primero-echemos-un-vistazo-a-los-datos" class="level3">
+<h3 class="anchored" data-anchor-id="primero-echemos-un-vistazo-a-los-datos">Primero echemos un vistazo a los datos:</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggpairs</span>(fertility, <span class="fu">aes</span>(<span class="at">colour =</span> Diagnosis), <span class="at">progress =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+`stat_bin()` using `bins = 30`. Pick better value `binwidth`.</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="qarto_analisis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="1">
+<li>¿Cuáles son las 3 características con más presencia en inidivuos que presentan un conteo alterado de espermatozoides?</li>
+<li>¿Cómo se relaciona gráficamente el número de horas sentado y el diagnóstico encontrado?</li>
+<li>¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?</li>
+<li>¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?</li>
+<li>¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?</li>
+</ol>
+</section>
+</section>
+<section id="limpieza-de-datos-pre-análisis" class="level2">
+<h2 class="anchored" data-anchor-id="limpieza-de-datos-pre-análisis">Limpieza de datos pre-análisis</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span> (fertility)) <span class="co"># ¿Existe algún NA?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                               Season                                   Age 
                                     0                                     0 
@@ -235,60 +372,399 @@ Number.of.hours.spent.sitting.per.day                             Diagnosis
                                     0                                     0 </code></pre>
 </div>
 </div>
-<p>Esta base de datos recoge información de 100 voluntarios que donaron una muestra de semen para anlizar su fertilidad de acuerdo a los criterios de 2010 de la OMS sobre el conteo de espermatozoides. Los resultados se contrastan con información adicional sobre su contexto: datos sociodemográficos, factores ambientales, estado de salud y habitos cotidianos.</p>
-<p>La tabla se compone de</p>
-</section>
-<section id="analizar-los-datos-y-elaborar-3-preguntas-que-se-puedan-responder-con-las-variables-contenidas" class="level1">
-<h1>2. Analizar los datos y elaborar 3 preguntas que se puedan responder con las variables contenidas</h1>
-<section id="qué-columnas-tiene" class="level2">
-<h2 class="anchored" data-anchor-id="qué-columnas-tiene">¿Qué columnas tiene?</h2>
-</section>
-<section id="qué-significa-cada-columna" class="level2">
-<h2 class="anchored" data-anchor-id="qué-significa-cada-columna">¿Qué significa cada columna?</h2>
-</section>
-<section id="qué-columnas-voy-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="qué-columnas-voy-a-usar">¿QUé columnas voy a usar?</h2>
-</section>
-<section id="cuáles-son-las-preguntas-de-análisis-a-responder" class="level2">
-<h2 class="anchored" data-anchor-id="cuáles-son-las-preguntas-de-análisis-a-responder">¿Cuáles son las preguntas de análisis a responder?</h2>
+<p>Podemos deducir de esta primera parte que:</p>
+<ul>
+<li><p>Las clases de cada una de nuestras variables son adecuadas para su en un análisis.</p></li>
+<li><p>No tenemos espacios sin información que puedan afectar nuestro análisis (NA).</p>
+<p>Sin embargo, noté una anomalía en la columna de “Número de horas sentado por día”, ya que uno de sus valores es 342, lo que es incoherente porque solo hay 24hrs en un día. Asumiendo que se trata de un error, ignoraré ese valor.</p>
+<p>Voy a generar una base de datos limpia:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>fertility_clean <span class="ot">&lt;-</span> fertility <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Number.of.hours.spent.sitting.per.day <span class="sc">&lt;</span> <span class="dv">24</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></li>
+<li><p>Es por esto que sabemos que podemos continuar nuestro análisis sin hacer cambios a la base de datos</p></li>
+</ul>
 </section>
 </section>
 <section id="respondiendo-las-preguntas" class="level1">
 <h1>3. Respondiendo las preguntas</h1>
-<section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">1. ¿?</h2>
+<section id="para-esta-población-cuáles-son-las-3-características-con-más-prevalecen-en-individuos-que-presentan-un-conteo-alterado-de-espermatozoides" class="level2">
+<h2 class="anchored" data-anchor-id="para-esta-población-cuáles-son-las-3-características-con-más-prevalecen-en-individuos-que-presentan-un-conteo-alterado-de-espermatozoides">1. ¿Para esta población, cuáles son las 3 características con más prevalecen en individuos que presentan un conteo alterado de espermatozoides?</h2>
 <section id="preparar-los-datos" class="level3">
 <h3 class="anchored" data-anchor-id="preparar-los-datos">Preparar los datos</h3>
 </section>
 <section id="gráficas" class="level3">
 <h3 class="anchored" data-anchor-id="gráficas">Gráficas</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> fertility_clean, <span class="co">#Qué conjunto de datos utilizaremos</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> Age,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> Season,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">color =</span> Diagnosis)) <span class="sc">+</span> </span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="qarto_analisis_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="interpretaciónrespuesta" class="level3">
 <h3 class="anchored" data-anchor-id="interpretaciónrespuesta">Interpretación/respuesta</h3>
 </section>
 </section>
-<section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">2. ¿?</h2>
+<section id="existe-alguna-relación-entre-el-número-de-horas-sentado-y-el-diagnóstico-encontrado" class="level2">
+<h2 class="anchored" data-anchor-id="existe-alguna-relación-entre-el-número-de-horas-sentado-y-el-diagnóstico-encontrado">2. ¿Existe alguna relación entre el número de horas sentado y el diagnóstico encontrado?</h2>
 <section id="preparar-los-datos-1" class="level3">
 <h3 class="anchored" data-anchor-id="preparar-los-datos-1">Preparar los datos</h3>
+<p>Necesito las columnas: “Number.of.hours.spent.sitting.per.day” y “Diagnosis”</p>
+<section id="cuántos-de-los-voluntarios-obtuvieron-resultados-alterados-y-cuántos-normales" class="level4">
+<h4 class="anchored" data-anchor-id="cuántos-de-los-voluntarios-obtuvieron-resultados-alterados-y-cuántos-normales">¿Cuántos de los voluntarios obtuvieron resultados alterados y cuántos normales?</h4>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Altered  Normal 
+     12      87 </code></pre>
+</div>
+</div>
+</section>
 </section>
 <section id="gráficas-1" class="level3">
 <h3 class="anchored" data-anchor-id="gráficas-1">Gráficas</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> fertility_clean, <span class="co">#Qué conjunto de datos utilizaremos</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> Number.of.hours.spent.sitting.per.day,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> Diagnosis,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">color =</span> Diagnosis)) <span class="sc">+</span> </span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="qarto_analisis_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="interpretaciónrespuesta-1" class="level3">
 <h3 class="anchored" data-anchor-id="interpretaciónrespuesta-1">Interpretación/respuesta</h3>
 </section>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">3. ¿?</h2>
+<section id="afecta-la-época-del-año-en-que-se-tomó-la-muestra-al-conteo-de-espermatozoides" class="level2">
+<h2 class="anchored" data-anchor-id="afecta-la-época-del-año-en-que-se-tomó-la-muestra-al-conteo-de-espermatozoides">3. ¿Afecta la época del año en que se tomó la muestra al conteo de espermatozoides?</h2>
 <section id="preparar-los-datos-2" class="level3">
 <h3 class="anchored" data-anchor-id="preparar-los-datos-2">Preparar los datos</h3>
+<p>Es necesario generar una tabla donde se concentren las proporciones entre casos con conteo alterado y normal.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>tabla_season <span class="ot">&lt;-</span> fertility_clean <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Season, Diagnosis) <span class="sc">%&gt;%</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Season) <span class="sc">%&gt;%</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 </section>
 <section id="gráficas-2" class="level3">
 <h3 class="anchored" data-anchor-id="gráficas-2">Gráficas</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>tabla_season <span class="ot">&lt;-</span> tabla_season <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Season =</span> <span class="fu">factor</span>(Season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"spring"</span>, <span class="st">"summer"</span>, <span class="st">"fall"</span>, <span class="st">"winter"</span>)))</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_season, <span class="fu">aes</span>(<span class="at">x =</span> Season, <span class="at">y =</span> proportion, <span class="at">fill =</span> Diagnosis)) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> scales<span class="sc">::</span><span class="fu">percent</span>(proportion, <span class="at">accuracy =</span> <span class="dv">1</span>)),</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_fill</span>(<span class="at">vjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"white"</span>,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Proporción de diagnóstico según estación del año"</span>,</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Estación"</span>, <span class="at">y =</span> <span class="st">"Proporción"</span>, <span class="at">fill =</span> <span class="st">"Diagnóstico"</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="qarto_analisis_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>tabla_season <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Season, Diagnosis, n, proportion) <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> scales<span class="sc">::</span><span class="fu">percent</span>(proportion, <span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Estación"</span>, <span class="st">"Diagnóstico"</span>, <span class="st">"# de personas"</span>, <span class="st">"Proporción"</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Proporción de diagnóstico por estación del año"</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Proporción de diagnóstico por estación del año</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estación</th>
+<th style="text-align: left;">Diagnóstico</th>
+<th style="text-align: right;"># de personas</th>
+<th style="text-align: left;">Proporción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">fall</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">19%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fall</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: left;">81%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">spring</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">11%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">spring</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">89%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">summer</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">25%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">summer</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">75%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">winter</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">winter</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: left;">96%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 <section id="interpretaciónrespuesta-2" class="level3">
 <h3 class="anchored" data-anchor-id="interpretaciónrespuesta-2">Interpretación/respuesta</h3>
+</section>
+</section>
+<section id="afecta-más-el-consumo-de-cigarro-o-de-alcohol-al-conteo-de-espermatozoides" class="level2">
+<h2 class="anchored" data-anchor-id="afecta-más-el-consumo-de-cigarro-o-de-alcohol-al-conteo-de-espermatozoides">4. ¿Afecta más el consumo de cigarro o de alcohol al conteo de espermatozoides?</h2>
+<section id="preparar-los-datos-3" class="level3">
+<h3 class="anchored" data-anchor-id="preparar-los-datos-3">Preparar los datos</h3>
+<p>Necesito filtrar la base de datos para calcular la proporción de personas con conteo alterado por cada una de las variables.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>tabla_smoking <span class="ot">&lt;-</span> fertility_clean <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">category =</span> <span class="st">`</span><span class="at">Smoking.habit</span><span class="st">`</span>, Diagnosis) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(category) <span class="sc">%&gt;%</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">habit =</span> <span class="st">"Tabaco"</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>tabla_alcohol <span class="ot">&lt;-</span> fertility_clean <span class="sc">%&gt;%</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="at">category =</span> <span class="st">`</span><span class="at">Frequency.of.alcohol.consumption</span><span class="st">`</span>, Diagnosis) <span class="sc">%&gt;%</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(category) <span class="sc">%&gt;%</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>         <span class="at">habit =</span> <span class="st">"Alcohol"</span>)</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>tabla_combinada <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(tabla_alcohol, tabla_smoking)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="gráficas-3" class="level3">
+<h3 class="anchored" data-anchor-id="gráficas-3">Gráficas</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tabla_combinada, </span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> category, </span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">y =</span> proportion, </span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">fill =</span> Diagnosis)) <span class="sc">+</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> habit, </span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">scales =</span> <span class="st">"free_x"</span>) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Proporción de diagnóstico alterado según hábito de tabaco y alcohol"</span>,</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Proporción"</span>,</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Diagnóstico"</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">30</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="qarto_analisis_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>tabla_combinada <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(habit, category, Diagnosis, n, proportion) <span class="sc">%&gt;%</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> scales<span class="sc">::</span><span class="fu">percent</span>(proportion, <span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Hábito"</span>, <span class="st">"Categoría"</span>, <span class="st">"Diagnóstico"</span>, <span class="st">"# de voluntarios"</span>, <span class="st">"Proporción"</span>),</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Proporción de diagnóstico por hábito"</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Proporción de diagnóstico por hábito</caption>
+<colgroup>
+<col style="width: 11%">
+<col style="width: 30%">
+<col style="width: 17%">
+<col style="width: 24%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hábito</th>
+<th style="text-align: left;">Categoría</th>
+<th style="text-align: left;">Diagnóstico</th>
+<th style="text-align: right;"># de voluntarios</th>
+<th style="text-align: left;">Proporción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">every day</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">100%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">hardly ever or never</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">hardly ever or never</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: left;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">once a week</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">16%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">once a week</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">84%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">several times a day</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">100%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">several times a week</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">21%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alcohol</td>
+<td style="text-align: left;">several times a week</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">79%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tabaco</td>
+<td style="text-align: left;">daily</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">14%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tabaco</td>
+<td style="text-align: left;">daily</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">86%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tabaco</td>
+<td style="text-align: left;">never</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">11%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tabaco</td>
+<td style="text-align: left;">never</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: left;">89%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tabaco</td>
+<td style="text-align: left;">occasional</td>
+<td style="text-align: left;">Altered</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">13%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tabaco</td>
+<td style="text-align: left;">occasional</td>
+<td style="text-align: left;">Normal</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">87%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="interpretaciónrespuesta-3" class="level3">
+<h3 class="anchored" data-anchor-id="interpretaciónrespuesta-3">Interpretación/respuesta</h3>
+</section>
+</section>
+<section id="cómo-se-relacionan-los-hábitos-de-consumo-de-alcohol-y-de-fumar-con-las-horas-que-se-pasan-sentado" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-relacionan-los-hábitos-de-consumo-de-alcohol-y-de-fumar-con-las-horas-que-se-pasan-sentado">5. ¿Cómo se relacionan los hábitos de consumo de alcohol y de fumar con las horas que se pasan sentado?</h2>
+<section id="preparar-los-datos-4" class="level3">
+<h3 class="anchored" data-anchor-id="preparar-los-datos-4">Preparar los datos</h3>
+</section>
+<section id="gráficas-4" class="level3">
+<h3 class="anchored" data-anchor-id="gráficas-4">Gráficas</h3>
+</section>
+<section id="interpretaciónrespuesta-4" class="level3">
+<h3 class="anchored" data-anchor-id="interpretaciónrespuesta-4">Interpretación/respuesta</h3>
 </section>
 </section>
 </section>

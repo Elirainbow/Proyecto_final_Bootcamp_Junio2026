@@ -18,7 +18,7 @@
 ## Input data: Base de datos "fertility.csv" descargada el 
 ### 29 de junio del 2026 de la página web Kaggle: 
 ### https://www.kaggle.com/datasets/muhamedyoussry/fertility-data-set
-## Output data: figuras guardadas en el directorio figures. 
+Output data: figuras guardadas en el directorio figures.
   ---
 
 # 1. Cargar base de datos
